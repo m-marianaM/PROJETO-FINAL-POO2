@@ -1,0 +1,162 @@
+<div class="relatorios-container">
+  <div class="header-section">
+    <h1 class="page-title">📊 Relatórios do Sistema</h1>
+    <p class="page-subtitle">Dashboard completo com estatísticas e métricas do sistema acadêmico</p>
+  </div>
+
+  <div class="stats-grid">
+    <mat-card class="stat-card alunos">
+      <mat-card-header>
+        <mat-icon class="stat-icon">school</mat-icon>
+        <mat-card-title>Total de Alunos</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stat-number">{{ totalAlunos }}</div>
+        <div class="stat-label">{{ totalAlunos === 1 ? 'aluno cadastrado' : 'alunos cadastrados' }}</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card cursos">
+      <mat-card-header>
+        <mat-icon class="stat-icon">book</mat-icon>
+        <mat-card-title>Total de Cursos</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stat-number">{{ totalCursos }}</div>
+        <div class="stat-label">{{ totalCursos === 1 ? 'curso oferecido' : 'cursos oferecidos' }}</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card matriculas">
+      <mat-card-header>
+        <mat-icon class="stat-icon">assignment</mat-icon>
+        <mat-card-title>Total de Matrículas</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stat-number">{{ totalMatriculas }}</div>
+        <div class="stat-label">{{ totalMatriculas === 1 ? 'matrícula em curso' : 'matrículas em cursos' }}</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card popular">
+      <mat-card-header>
+        <mat-icon class="stat-icon">star</mat-icon>
+        <mat-card-title>Curso Mais Popular</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stat-text">
+          <strong>{{ cursoMaisPopular || 'Calculando...' }}</strong>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card status-ativas">
+      <mat-card-header>
+        <mat-icon class="stat-icon">check_circle</mat-icon>
+        <mat-card-title>Alunos Ativos</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stat-number">{{ matriculasAtivas }}</div>
+        <div class="stat-percentage">{{ getPercentualAtivas().toFixed(1) }}% dos alunos</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card status-trancadas">
+      <mat-card-header>
+        <mat-icon class="stat-icon">pause_circle_outline</mat-icon>
+        <mat-card-title>Alunos Trancados</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stat-number">{{ matriculasTrancadas }}</div>
+        <div class="stat-percentage">{{ getPercentualTrancadas().toFixed(1) }}% dos alunos</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card status-canceladas">
+      <mat-card-header>
+        <mat-icon class="stat-icon">cancel</mat-icon>
+        <mat-card-title>Alunos Cancelados</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stat-number">{{ matriculasCanceladas }}</div>
+        <div class="stat-percentage">{{ getPercentualCanceladas().toFixed(1) }}% dos alunos</div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="info-section">
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-icon class="info-icon">insights</mat-icon>
+        <div>
+          <mat-card-title>📈 Análise de Dados do Sistema</mat-card-title>
+          <mat-card-subtitle>Informações detalhadas sobre o desempenho acadêmico</mat-card-subtitle>
+        </div>
+      </mat-card-header>
+      <mat-card-content>
+        <p><strong>Este dashboard apresenta métricas em tempo real</strong> do sistema acadêmico, permitindo uma visão completa e atualizada do status educacional.</p>
+        
+        <p>Os dados são sincronizados automaticamente sempre que há mudanças no sistema, garantindo informações precisas e atualizadas.</p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 25px 0;">
+          <div>
+            <h4 style="color: #4CAF50; margin-bottom: 10px;">👥 Alunos</h4>
+            <ul style="margin: 0; padding-left: 15px;">
+              <li>Quantidade total de estudantes cadastrados</li>
+              <li>Base para cálculo de capacidade do sistema</li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4 style="color: #2196F3; margin-bottom: 10px;">📚 Cursos</h4>
+            <ul style="margin: 0; padding-left: 15px;">
+              <li>Número de cursos disponíveis para matrícula</li>
+              <li>Diversidade da oferta educacional</li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4 style="color: #FF9800; margin-bottom: 10px;">📋 Matrículas</h4>
+            <ul style="margin: 0; padding-left: 15px;">
+              <li>Total de matrículas em cursos</li>
+              <li>Relacionamento aluno-curso</li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4 style="color: #9C27B0; margin-bottom: 10px;">⭐ Popularidade</h4>
+            <ul style="margin: 0; padding-left: 15px;">
+              <li>Curso com maior procura</li>
+              <li>Tendência de interesse dos alunos</li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4 style="color: #16a34a; margin-bottom: 10px;">✅ Status dos Alunos</h4>
+            <ul style="margin: 0; padding-left: 15px;">
+              <li>Distribuição por status de matrícula</li>
+              <li>Alunos ativos, trancados e cancelados</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #f8f9fa, #e9ecef); padding: 20px; border-radius: 15px; margin-top: 25px;">
+          <h4 style="color: #495057; margin-bottom: 15px;">💡 Insights Adicionais</h4>
+          <p style="margin: 10px 0; color: #6c757d;">
+            <strong>Taxa de Matrícula por Aluno:</strong> {{ totalAlunos > 0 ? ((totalMatriculas / totalAlunos) * 100).toFixed(1) : 0 }}% - média de matrículas ativas por aluno
+          </p>
+          <p style="margin: 10px 0; color: #6c757d;">
+            <strong>Distribuição por Curso:</strong> {{ totalCursos > 0 ? (totalMatriculas / totalCursos).toFixed(1) : 0 }} alunos matriculados por curso em média
+          </p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="actions-section">
+    <button mat-raised-button (click)="voltar()">
+      <mat-icon style="margin-right: 8px;">arrow_back</mat-icon>
+      Voltar ao Dashboard Principal
+    </button>
+  </div>
+</div>

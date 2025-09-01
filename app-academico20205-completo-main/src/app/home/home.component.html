@@ -1,0 +1,33 @@
+
+<div class="home-container">
+  <div class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">Sistema Acadêmico</h1>
+      <p class="hero-subtitle">Gestão completa de cursos e alunos</p>
+    </div>
+  </div>
+  
+  <div class="image-section">
+    <img src="/sistema-escolar.png" alt="Sistema Escolar" class="img-central">
+  </div>
+  
+  <div class="features-section">
+    <div class="hero-features">
+      <div class="feature-card" (click)="navigateToAlunos()">
+        <mat-icon class="feature-icon">school</mat-icon>
+        <h3>Gerenciar Alunos</h3>
+        <p>Cadastre, edite e gerencie informações dos alunos</p>
+      </div>
+      <div class="feature-card" (click)="navigateToCursos()">
+        <mat-icon class="feature-icon">book</mat-icon>
+        <h3>Gerenciar Cursos</h3>
+        <p>Controle completo sobre os cursos oferecidos</p>
+      </div>
+      <div class="feature-card" (click)="navigateToRelatorios()">
+        <mat-icon class="feature-icon">analytics</mat-icon>
+        <h3>Relatórios</h3>
+        <p>Acompanhe métricas e estatísticas</p>
+      </div>
+    </div>
+  </div>
+</div>

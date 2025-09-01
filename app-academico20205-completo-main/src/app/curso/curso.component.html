@@ -1,0 +1,158 @@
+<div class="page-container">
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">
+        <mat-icon class="title-icon">school</mat-icon>
+        Gerenciamento de Cursos
+      </h1>
+      <p class="page-subtitle">Visualize e gerencie todos os cursos cadastrados</p>
+    </div>
+  </div>
+
+  <div class="content-card">
+    <div class="toolbar">
+      <div class="toolbar-actions">
+        <button mat-raised-button class="primary-btn novo-curso-btn" (click)="novoCurso()">
+          <mat-icon>add</mat-icon>
+          Novo Curso
+        </button>
+      </div>
+      
+      <div class="toolbar-search">
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Buscar cursos</mat-label>
+          <input matInput (keyup)="filtrarCursos($event)" placeholder="Digite nome ou ID do curso" />
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table mat-table [dataSource]="cursos" matSort class="elegant-table">
+
+        <ng-container matColumnDef="idCurso">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            <div class="header-cell">
+              <mat-icon class="header-icon">tag</mat-icon>
+              ID
+            </div>
+          </th>
+          <td mat-cell *matCellDef="let element">
+            <span class="id-badge">{{ element.idCurso }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="nomeCurso">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            <div class="header-cell">
+              <mat-icon class="header-icon">school</mat-icon>
+              Nome
+            </div>
+          </th>
+          <td mat-cell *matCellDef="let element">
+            <div class="name-cell">
+              <span class="name-text">{{ element.nomeCurso }}</span>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="cargaHoraria">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            <div class="header-cell">
+              <mat-icon class="header-icon">schedule</mat-icon>
+              Carga Horária
+            </div>
+          </th>
+          <td mat-cell *matCellDef="let element">
+            <span class="hours-badge">{{ element.cargaHoraria || '40h' }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="modalidade">
+          <th mat-header-cell *matHeaderCellDef>
+            <div class="header-cell">
+              <mat-icon class="header-icon">computer</mat-icon>
+              Modalidade
+            </div>
+          </th>
+          <td mat-cell *matCellDef="let element">
+            <span class="mode-badge">{{ element.modalidade || 'Presencial' }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>
+            <div class="header-cell">
+              <mat-icon class="header-icon">check_circle</mat-icon>
+              Status
+            </div>
+          </th>
+          <td mat-cell *matCellDef="let element">
+            <span class="status-badge status-ativa">
+              <mat-icon class="status-icon">check_circle</mat-icon>
+              ATIVO
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="alunosMatriculados">
+          <th mat-header-cell *matHeaderCellDef>
+            <div class="header-cell">
+              <mat-icon class="header-icon">people</mat-icon>
+              Alunos Matriculados
+            </div>
+          </th>
+          <td mat-cell *matCellDef="let element">
+            <div class="cursos-cell">
+              <span class="curso-badge">{{ getAlunosMatriculados(element.idCurso) }}</span>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="update">
+          <th mat-header-cell *matHeaderCellDef>
+            <div class="header-cell">
+              <mat-icon class="header-icon">edit</mat-icon>
+              Editar
+            </div>
+          </th>
+          <td mat-cell *matCellDef="let curso">
+            <button mat-icon-button class="action-btn edit-btn" (click)="editarCurso(curso)" 
+                    matTooltip="Editar curso">
+              <mat-icon>edit</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="delete">
+          <th mat-header-cell *matHeaderCellDef>
+            <div class="header-cell">
+              <mat-icon class="header-icon">delete</mat-icon>
+              Excluir
+            </div>
+          </th>
+          <td mat-cell *matCellDef="let curso">
+            <button mat-icon-button class="action-btn delete-btn" (click)="deletarCurso(curso)" 
+                    matTooltip="Excluir curso">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedCursos"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedCursos;" class="table-row"></tr>
+
+      </table>
+    </div>
+
+    <div class="pagination-container">
+      <mat-paginator 
+        [length]="totalElements" 
+        [pageSize]="pageSize" 
+        [pageSizeOptions]="[5, 10, 20]"
+        (page)="onPaginateChange($event)"
+        showFirstLastButtons>
+      </mat-paginator>
+    </div>
+  </div>
+</div>

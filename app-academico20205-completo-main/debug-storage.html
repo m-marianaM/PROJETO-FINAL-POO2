@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Storage</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h1>Debug do localStorage</h1>
+    <button onclick="limparStorage()">Limpar localStorage</button>
+    <button onclick="verificarDados()">Verificar Dados</button>
+    <pre id="output"></pre>
+
+    <script>
+        function limparStorage() {
+            localStorage.removeItem('cursos_academico');
+            localStorage.removeItem('alunos_academico');
+            document.getElementById('output').innerText = '✅ localStorage limpo!\n\n🔄 Recarregue a aplicação Angular para ver os novos dados:\n- 11 cursos\n- 17 alunos\n- Matrículas atualizadas';
+        }
+
+        function verificarDados() {
+            const output = document.getElementById('output');
+            const cursos = localStorage.getItem('cursos_academico');
+            const alunos = localStorage.getItem('alunos_academico');
+            
+            let result = '=== DADOS DO LOCALSTORAGE ===\n\n';
+            
+            if (cursos) {
+                const cursosData = JSON.parse(cursos);
+                result += `CURSOS (${cursosData.length} registros):\n`;
+                cursosData.forEach(curso => {
+                    result += `  ${curso.idCurso}: ${curso.nomeCurso} - ${curso.alunosMatriculados || 0} alunos\n`;
+                });
+            } else {
+                result += 'CURSOS: Não encontrado\n';
+            }
+            
+            result += '\n';
+            
+            if (alunos) {
+                const alunosData = JSON.parse(alunos);
+                result += `ALUNOS (${alunosData.length} registros):\n`;
+                alunosData.forEach(aluno => {
+                    result += `  ${aluno.idaluno}: ${aluno.nome} - Cursos: ${(aluno.cursos || []).join(', ')}\n`;
+                });
+            } else {
+                result += 'ALUNOS: Não encontrado\n';
+            }
+            
+            output.innerText = result;
+        }
+        
+        // Verificar automaticamente ao carregar
+        setTimeout(verificarDados, 500);
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+C:\Users\Maria Fernandes\Documents\TRABALHO FINAL\backend-academico2025-completo-main\src\main\java\br\edu\ifgoias\academico\AcademicoApplication.java
+C:\Users\Maria Fernandes\Documents\TRABALHO FINAL\backend-academico2025-completo-main\src\main\java\br\edu\ifgoias\academico\config\Config.java
+C:\Users\Maria Fernandes\Documents\TRABALHO FINAL\backend-academico2025-completo-main\src\main\java\br\edu\ifgoias\academico\dto\AlunoDTO.java
+C:\Users\Maria Fernandes\Documents\TRABALHO FINAL\backend-academico2025-completo-main\src\main\java\br\edu\ifgoias\academico\dto\AlunoMapper.java
+C:\Users\Maria Fernandes\Documents\TRABALHO FINAL\backend-academico2025-completo-main\src\main\java\br\edu\ifgoias\academico\dto\CursoDTO.java
+C:\Users\Maria Fernandes\Documents\TRABALHO FINAL\backend-academico2025-completo-main\src\main\java\br\edu\ifgoias\academico\dto\CursoMapper.java
+C:\Users\Maria Fernandes\Documents\TRABALHO FINAL\backend-academico2025-completo-main\src\main\java\br\edu\ifgoias\academico\dto\PageDTO.java
+C:\Users\Maria Fernandes\Documents\TRABALHO FINAL\backend-academico2025-completo-main\src\main\java\br\edu\ifgoias\academico\entities\Aluno.java
+C:\Users\Maria Fernandes\Documents\TRABALHO FINAL\backend-academico2025-completo-main\src\main\java\br\edu\ifgoias\academico\entities\Curso.java
+C:\Users\Maria Fernandes\Documents\TRABALHO FINAL\backend-academico2025-completo-main\src\main\java\br\edu\ifgoias\academico\repositories\AlunoRepository.java
+C:\Users\Maria Fernandes\Documents\TRABALHO FINAL\backend-academico2025-completo-main\src\main\java\br\edu\ifgoias\academico\repositories\CursoRepository.java
+C:\Users\Maria Fernandes\Documents\TRABALHO FINAL\backend-academico2025-completo-main\src\main\java\br\edu\ifgoias\academico\resources\AlunoResource.java
+C:\Users\Maria Fernandes\Documents\TRABALHO FINAL\backend-academico2025-completo-main\src\main\java\br\edu\ifgoias\academico\resources\CursoResource.java
+C:\Users\Maria Fernandes\Documents\TRABALHO FINAL\backend-academico2025-completo-main\src\main\java\br\edu\ifgoias\academico\services\AlunoService.java
+C:\Users\Maria Fernandes\Documents\TRABALHO FINAL\backend-academico2025-completo-main\src\main\java\br\edu\ifgoias\academico\services\CursoService.java
+C:\Users\Maria Fernandes\Documents\TRABALHO FINAL\backend-academico2025-completo-main\src\main\java\br\edu\ifgoias\academico\services\exceptions\DatabaseException.java
+C:\Users\Maria Fernandes\Documents\TRABALHO FINAL\backend-academico2025-completo-main\src\main\java\br\edu\ifgoias\academico\services\exceptions\ResourceNotFoundException.java

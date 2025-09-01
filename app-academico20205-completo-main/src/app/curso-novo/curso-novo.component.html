@@ -1,0 +1,25 @@
+<div class="container">
+    <mat-card-title>Cursos</mat-card-title>
+    <br>
+    <mat-card-subtitle><br>Cadastrar</mat-card-subtitle>
+    <mat-divider></mat-divider>
+    <br>
+    <form #cursoForm="ngForm" (ngSubmit)="inserirCurso()">
+        <div class="input1">
+            <mat-form-field appearance="outline">
+                <mat-label>Nome do Curso</mat-label>
+                <input matInput placeholder="Digite o nome do curso" id="nomeCurso" required [(ngModel)]="curso.nomeCurso"
+                    name="nomeCurso" #nomeCurso="ngModel">
+                <mat-icon matSuffix>edit</mat-icon>
+            </mat-form-field>
+        </div>
+        <div class="botoes-container">
+            <button type="submit" class="btn" [disabled]="!curso.nomeCurso">
+                Salvar <span class="material-icons">save</span>
+            </button>
+            <button type="button" class="btn" (click)="cancelar()">
+                Cancelar <span class="material-icons">cancel</span>
+            </button>
+        </div>
+    </form>
+</div>

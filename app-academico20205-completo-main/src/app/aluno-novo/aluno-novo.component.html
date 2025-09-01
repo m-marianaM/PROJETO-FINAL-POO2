@@ -1,0 +1,119 @@
+<div class="page-container">
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">
+        <mat-icon class="title-icon">person_add</mat-icon>
+        Novo Aluno
+      </h1>
+      <p class="page-subtitle">Cadastre um novo aluno no sistema</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <form [formGroup]="alunoForm" (ngSubmit)="inserirAluno()">
+        <div class="input1">
+            <mat-form-field appearance="outline">
+                <mat-label>Nome do Aluno</mat-label>
+                <input matInput placeholder="Digite o nome completo do aluno" formControlName="nome" required>
+                <mat-icon matSuffix>person</mat-icon>
+                <mat-error *ngIf="alunoForm.get('nome')?.hasError('required')">
+                    Nome é obrigatório
+                </mat-error>
+            </mat-form-field>
+        </div>
+        
+        <div class="input1">
+            <mat-form-field appearance="outline">
+                <mat-label>Sexo</mat-label>
+                <mat-select formControlName="sexo" required>
+                    <mat-option value="M">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <mat-icon style="color: #2563eb;">male</mat-icon>
+                            Masculino
+                        </div>
+                    </mat-option>
+                    <mat-option value="F">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <mat-icon style="color: #be185d;">female</mat-icon>
+                            Feminino
+                        </div>
+                    </mat-option>
+                </mat-select>
+                <mat-icon matSuffix>wc</mat-icon>
+                <mat-error *ngIf="alunoForm.get('sexo')?.hasError('required')">
+                    Sexo é obrigatório
+                </mat-error>
+            </mat-form-field>
+        </div>
+        
+        <div class="input1">
+            <mat-form-field appearance="outline">
+                <mat-label>Data de Nascimento</mat-label>
+                <input matInput [matDatepicker]="picker" formControlName="dt_nasc" required>
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+                <mat-error *ngIf="alunoForm.get('dt_nasc')?.hasError('required')">
+                    Data de nascimento é obrigatória
+                </mat-error>
+            </mat-form-field>
+        </div>
+        
+        <div class="input1">
+            <mat-form-field appearance="outline">
+                <mat-label>Status da Matrícula</mat-label>
+                <mat-select formControlName="statusMatricula" required>
+                    <mat-option value="ATIVA">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <mat-icon style="color: #16a34a;">check_circle</mat-icon>
+                            Ativa
+                        </div>
+                    </mat-option>
+                    <mat-option value="TRANCADA">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <mat-icon style="color: #d97706;">pause_circle_outline</mat-icon>
+                            Trancada
+                        </div>
+                    </mat-option>
+                    <mat-option value="CANCELADA">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <mat-icon style="color: #dc2626;">cancel</mat-icon>
+                            Cancelada
+                        </div>
+                    </mat-option>
+                </mat-select>
+                <mat-icon matSuffix>assignment_turned_in</mat-icon>
+                <mat-error *ngIf="alunoForm.get('statusMatricula')?.hasError('required')">
+                    Status da matrícula é obrigatório
+                </mat-error>
+            </mat-form-field>
+        </div>
+        
+        <div class="input1">
+            <mat-form-field appearance="outline">
+                <mat-label>Cursos para Matrícula</mat-label>
+                <mat-select formControlName="cursos" multiple>
+                    <mat-option *ngFor="let curso of cursosDisponiveis" [value]="curso">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <mat-icon style="color: #667eea;">school</mat-icon>
+                            {{ curso }}
+                        </div>
+                    </mat-option>
+                </mat-select>
+                <mat-icon matSuffix>school</mat-icon>
+                <mat-hint>Selecione os cursos em que o aluno será matriculado (opcional)</mat-hint>
+            </mat-form-field>
+        </div>
+        
+        <div class="botoes-container">
+            <button type="submit" class="btn btn-salvar" [disabled]="alunoForm.invalid">
+                <mat-icon>save</mat-icon>
+                Salvar Aluno
+            </button>
+            <button type="button" class="btn btn-cancelar" (click)="cancelar()">
+                <mat-icon>cancel</mat-icon>
+                Cancelar
+            </button>
+        </div>
+    </form>
+  </div>
+</div>
